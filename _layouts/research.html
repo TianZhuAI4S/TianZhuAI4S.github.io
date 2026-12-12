@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} · {{ site.data.profile.navbar_name }}</title>
+  <link rel="icon" href="{{ '/assets/images/tz_logo.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/images/tz_logo.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/publications.js' | relative_url }}"></script>
+</head>
+<body class="{{ page.navbar_title | downcase }}" id="top">
+  {% assign profile = site.data.profile %}
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <img src="{{ '/assets/images/tz_logo.png' | relative_url }}" alt="">{{ profile.navbar_name }}
+      </a>
+      <nav aria-label="Main">
+        {% for link in site.data.navigation.pages %}
+          <a href="{{ link.url | relative_url }}"{% if link.name == page.navbar_title %} aria-current="page"{% endif %}>{{ link.name }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <main>{{ content }}</main>
+  <footer class="wrap">
+    {{ profile.primary_name }} &nbsp; · &nbsp; <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+    <a href="#top">Back to top {% include icon.html name="ArrowUp" %}</a>
+  </footer>
+  {% include widgets/publication_dialogs.html %}
+</body>
+</html>

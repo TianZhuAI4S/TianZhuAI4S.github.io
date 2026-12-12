@@ -1,64 +1,40 @@
-{%- assign authors = include.authors -%}
-{%- assign has_eq_contrib = false -%}
-{%- assign has_corresponding = false -%}
-
-{%- for _key in authors -%}
-    {%- assign last_char = _key | slice: -1, 1%}
-    {%- if last_char == "*" -%}
-        {%- assign key = _key | split: "*" | first -%}
-        {%- assign mark = "*" -%}
-        {%- assign has_eq_contrib = true -%}
-    {%- elsif last_char == "#" -%}
-        {%- assign key = _key | split: "#" | first -%}
-        {%- assign mark = '<sup>#</sup>' -%}
-        {%- assign has_corresponding = true -%}
-    {%- else -%}
-        {%- assign key = _key -%}
-        {%- assign mark = "" -%}
-    {%- endif -%}
-
-    {%- assign info = site.data.authors[key] -%}
-
-    {%- if info['name'] -%}
-        {%- assign name = info['name'] -%}
-    {%- else -%}
-        {%- assign name = key -%}
-    {%- endif -%}
-
-    {%- if info['bold'] == true -%}
-        {%- assign display_name = name | append: mark | prepend: "<strong>" | append: "</strong>" -%}
-    {%- else -%}
-        {%- assign display_name = name | append: mark -%}
-    {%- endif -%}
-
-    {%- if info['color'] -%}
-        {%- if info['url'] -%}
-            <a class="text-body author-highlight-color" target="_blank" href="{{ info['url'] }}" style="--author-color: {{ info['color'] }}">{{ display_name }}</a>{%- if forloop.index < authors.size -%}, {% endif -%}
+{%- assign names = include.authors -%}
+{%- assign equal = false -%}
+{%- assign omitted = false -%}
+{%- assign short = '' -%}
+{%- capture full -%}
+  {%- for author in names -%}
+    {%- assign name = author | remove: '*' | remove: '#' -%}
+    {%- assign highlight = site.data.authors[name].bold -%}
+    {%- if author contains '*' -%}{%- assign equal = true -%}{%- endif -%}
+    {%- capture entry -%}
+      <span>
+        {%- if highlight -%}<strong>{{ name | escape }}</strong>{%- else -%}{{ name | escape }}{%- endif -%}
+        {%- if author contains '*' -%}<sup>*</sup>{%- endif -%}
+      </span>
+    {%- endcapture -%}
+    {%- unless forloop.first %}, {% endunless -%}{{ entry }}
+    {%- if forloop.index <= 4 or forloop.last or highlight -%}
+      {%- unless forloop.first -%}
+        {%- if omitted -%}
+          {%- assign short = short | append: ' … ' -%}
         {%- else -%}
-            <span class="text-body author-highlight-color" style="--author-color: {{ info['color'] }}">
-                {{ display_name }}{%- if forloop.index < authors.size -%}, {% endif -%}
-            </span>
+          {%- assign short = short | append: ', ' -%}
         {%- endif -%}
+      {%- endunless -%}
+      {%- assign short = short | append: entry -%}
+      {%- assign omitted = false -%}
     {%- else -%}
-        {%- if info['url'] -%}
-            <a class="text-body" target="_blank" href="{{ info['url'] }}">{{ display_name }}</a>{%- if forloop.index < authors.size -%}, {% endif -%}
-        {%- else -%}
-            <span class="text-body">
-                {{ display_name }}{%- if forloop.index < authors.size -%}, {% endif -%}
-            </span>
-        {%- endif -%}
+      {%- assign omitted = true -%}
     {%- endif -%}
-
-{%- endfor -%}
-
-{%- if has_eq_contrib or has_corresponding %}
-<mark>(
-    {%- if has_eq_contrib -%}
-        * <i> equal contribution</i>
-    {%- endif -%}
-    {%- if has_corresponding -%}
-        {%- if has_eq_contrib -%}, {% endif -%}
-        <sup>#</sup> <i> corresponding author</i>
-    {%- endif -%}
-)</mark>
-{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<div class="authors">
+  {% if names.size > 10 %}
+    <span class="shortlist">{{ short }}</span><span class="longlist" id="authors-{{ slug }}" hidden>{{ full }}</span>
+    <button class="show-authors" data-count="{{ names.size }}" aria-expanded="false" aria-controls="authors-{{ slug }}">Show all {{ names.size }} authors</button>
+  {% else %}
+    {{ full }}
+  {% endif %}
+</div>
+{% if equal %}<div class="equal">* Equal contribution</div>{% endif %}

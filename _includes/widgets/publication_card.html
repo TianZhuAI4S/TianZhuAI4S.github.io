@@ -1,14 +1,35 @@
-{% assign publications = include.publications %}
-<div class="my-3 p-0 bg-white shadow-sm rounded-sm">
-    <h6 class="pub-card-header border-bottom border-gray p-3 mb-0">
-        <span>{% if include.title %}{{ include.title }}{% else %}<i class="fas fa-star"></i> Selected Recent Publications{% endif %}</span>
-        <a class="pub-viewall" href="{{ 'publications' | relative_url }}">view all <i class="fas fa-angle-double-right"></i></a>
-    </h6>
-    {% for item in publications limit:include.limit %}
-        {% include widgets/publication_item.html item=item first=false last=false %}
+<section id="papers">
+  {% if include.selected %}
+    <div class="head">
+      <h2>Selected Publications</h2>
+      <a href="{{ '/publications' | relative_url }}">View all {% include icon.html name="ArrowRight" %}</a>
+    </div>
+  {% endif %}
+  <div class="pub-overview">
+    {% unless include.selected %}<h1>Publications</h1>{% endunless %}
+    {% assign stats = site.data.scholar %}
+    <div class="pub-summary">
+      <div class="counts">
+        {% unless include.selected %}<span><b>{{ include.publications.size }}</b> Papers</span>{% endunless %}
+        <span><b>{{ stats.citations }}</b> Citations</span>
+        <span><b>{{ stats.hindex }}</b> h-index</span>
+        <span><b>{{ stats.i10index }}</b> i10-index</span>
+      </div>
+      <div class="source">
+        <a href="https://scholar.google.com/citations?user={{ site.data.profile.gscholar }}" target="_blank" rel="noopener noreferrer">
+          {% include icon.html name="GraduationCap" %} Google Scholar {% include icon.html name="ArrowUpRight" %}
+        </a>
+        <span>Updated {{ stats.updated | date: "%b %-d, %Y" }}</span>
+      </div>
+    </div>
+  </div>
+  {% assign years = include.publications | group_by_exp: 'paper', "paper.date | date: '%Y'" %}
+  {% for year in years %}
+    {% unless include.selected %}
+      <h2 class="year">{{ year.name }}<span>{{ year.items.size }} paper{% if year.items.size != 1 %}s{% endif %}</span></h2>
+    {% endunless %}
+    {% for paper in year.items %}
+      {% include widgets/publication_item.html item=paper %}
     {% endfor %}
-    <h6 class="d-block p-3 mt-0 text-right">
-        <a class="pub-viewall-bottom" href="{{ 'publications' | relative_url }}">All publications <i class="fas fa-angle-double-right"></i></a>
-    </h6>
-</div>
-
+  {% endfor %}
+</section>

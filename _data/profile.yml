@@ -1,12 +1,12 @@
 primary_name: "Tian Zhu"
-secondary_name: ""
+secondary_name: "朱天"
 navbar_name: "Tian Zhu"
 
 positions:
-- logo: /assets/images/badges/EPFL_logo.svg  # Logo is optional
+- institution: EPFL
   name: PhD Candidate
-# - name: Position 2 without logo
-
+- institution: AITHYRA
+  name: Predoctoral Fellow
 
 # email: "zhutian22s@ict.ac.cn"
 email: "tian.zhu@epfl.ch"
@@ -20,35 +20,24 @@ twitter: TianZhuAI4S  # Do not include the '@' symbol
 linkedin: tian-zhu-9ba31a264
 # orcid: 0000-0000-0000-0000
 
-short_bio_text_justify: false
 short_bio: >-
-  <p>
-    I am Tian Zhu (朱天 in Chinese), a PhD candidate at <a href="https://www.epfl.ch/labs/lpdi" target="_blank">LPDI group, École Polytechnique Fédérale de Lausanne (EPFL)</a> under the co-supervision of Professor <a href="https://scholar.google.ch/citations?user=Va246xYAAAAJ&hl=en" target="_blank">Bruno Correia (EPFL)</a> and <a href="https://www.cs.ox.ac.uk/people/michael.bronstein/" target="_blank">Michael Bronstein (AITHYRA & University of Oxford)</a>. I am also a recipient of the <a href="https://bifonds.de/fellowships-grants/phd-fellowships.html" target="_blank">Boehringer Ingelheim Fonds (BIF) PhD Fellowships</a> for my research in computational protein design and geometric deep learning.
-    
-  </p>
-  <p>
-    My research focuses on the computational protein design and geometric deep learning for scientific discovery. I am particularly passionate about leveraging AI for drug discovery and design. <strong>My goal is to develop effective AI methods to accelerate advancements in medicine and therapeutics.</strong>
-  </p>
-  <p>
-    <strong>Alone we can do so little; together we can do so much.</strong> I am always open to collaborations and discussions. Please feel free to reach out to me if you are interested in my research or have any questions.
-  </p>
-  <p>
-    <span style="color: red; font-weight: 700;">NEWS</span>: I am looking for self-motivated master students to collaborate on research projects,.
-  </p>
+  <p>My research focuses on the computational protein design and geometric deep learning for scientific discovery. I am particularly passionate about leveraging AI for drug discovery and design. <strong>My goal is to develop effective AI methods to accelerate advancements in medicine and therapeutics.</strong></p>
+  <p>At <a href="https://www.epfl.ch/labs/lpdi/">EPFL’s LPDI</a>, I’m co-supervised by <a href="https://scholar.google.ch/citations?user=Va246xYAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Bruno Correia (EPFL)</a> and <a href="https://scholar.google.com/citations?user=UU3N6-UAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Michael Bronstein (AITHYRA &amp; University of Oxford)</a>. My PhD research is supported by a <a href="https://bifonds.de/fellowships-grants/phd-fellowships.html" target="_blank" rel="noopener noreferrer">Boehringer Ingelheim Fonds fellowship</a>.</p>
 
+collaboration: I’m looking for master’s students to collaborate on research projects.
 
 portrait_url: /assets/images/photos/TianZhu_2025_10.jpg
 # portrait_caption: >-
 #   Photo by Manja Vitolic on Unsplash (this caption is optional, comment it out to disable).
 
 education:
-- name: École Polytechnique Fédérale de Lausanne
+- name: Swiss Federal Institute of Technology in Lausanne
   logo: /assets/images/badges/EPFL_logo.svg
   position: >-
     Laboratory of Protein Design and Immunoengineering <br>
     PhD Candidate
   date: Sep. 2025 - present
-- name: AITHYRA Research Institute for Biomedical Artificial Intelligence
+- name: AITHYRA
   logo: /assets/images/badges/AITHYRA_logo.svg
   position: >-
     Predoctoral Fellow
@@ -83,9 +72,9 @@ experience:
 #   date: Sep. 2021 - Jul. 2022
 
 awards:
-- name: <a href="https://bifonds.de/fellowships-grants/phd-fellowships.html" target="_blank">Boehringer Ingelheim Fonds (BIF) PhD Fellowships</a> 
+- name: <a href="https://bifonds.de/fellowships-grants/phd-fellowships.html" target="_blank" rel="noopener noreferrer">Boehringer Ingelheim Fonds PhD Fellowship</a>
   date: 2026
-- name: Director's Outstanding Scholarship, ICT
+- name: Director’s Outstanding Scholarship, ICT
   date: 2023
 # - name: E Fund Financial Technology Freshman Award, ICT
 #   date: 2023
@@ -93,7 +82,7 @@ awards:
   date: 2022
 # - name: Undergraduate Scholarship, UCAS
 #   date: 2021
-- name: National Scholarship, China "<em>(Highest Honor for Chinese Undergraduates)</em>"
+- name: National Scholarship, China
   date: 2021
 
 service:

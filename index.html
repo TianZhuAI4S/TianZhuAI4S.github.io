@@ -1,34 +1,26 @@
 ---
-layout: default
-title : Homepage
+layout: research
+title: Research
 navbar_title: Home
 ---
+{% assign profile = site.data.profile %}
+{% assign display = site.data.display.homepage %}
 {% include widgets/profile_card.html %}
 
-{% include widgets/debug_repo_name.html %}
-
-{% include widgets/debug_url.html %}
-
-{% if site.data.display.homepage.show_experience %}
-    {% include widgets/experience_card.html %}
-{% endif %}
-
-{% if site.data.display.homepage.show_news %}
-    {% assign count_news = site.news | size %}
-    {% if count_news > 0 %}
-        {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
+<div class="wrap">
+  {% if display.show_news and site.news.size > 0 %}
+    {% include widgets/news_card.html limit=display.num_news %}
+  {% endif %}
+  {% if display.show_selected_publications %}
+    {% assign featured = site.publications | sort: 'date' | reverse | where: 'selected', true %}
+    {% include widgets/publication_card.html publications=featured selected=true %}
+  {% endif %}
+  <section class="history" id="experience">
+    {% if display.show_experience %}
+      {% include widgets/experience_card.html %}
     {% endif %}
-{% endif %}
-
-{% if site.data.display.homepage.show_selected_publications %}
-    {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
-    {% 
-        include widgets/publication_card.html 
-        publications=pubs
-        title='<i class="fas fa-star"></i> Selected Publications'
-    %}
-{% endif %}
-
-{% if site.data.display.homepage.show_honors and site.data.profile.awards %}
-    {% include widgets/honors_card.html %}
-{% endif %}
+    {% if display.show_honors and profile.awards %}
+      {% include widgets/honors_card.html %}
+    {% endif %}
+  </section>
+</div>

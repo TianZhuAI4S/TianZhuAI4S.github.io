@@ -1,0 +1,16 @@
+<dialog class="viewer" aria-labelledby="figure-title">
+  <div class="dialog-head">
+    <strong id="figure-title"></strong>
+    <button class="resize" aria-label="Zoom in">{% include icon.html name="ZoomIn" %}{% include icon.html name="ZoomOut" %}</button>
+    <button class="close" aria-label="Close image">{% include icon.html name="X" %}</button>
+  </div>
+  <div class="canvas"><img alt=""></div>
+</dialog>
+<dialog class="citation" aria-labelledby="citation-title">
+  <div class="dialog-head">
+    <strong id="citation-title">BibTeX</strong>
+    <button class="close" aria-label="Close citation">{% include icon.html name="X" %}</button>
+  </div>
+  <label>Copy the selected citation manually.<textarea aria-label="BibTeX entry" readonly spellcheck="false"></textarea></label>
+</dialog>
+<div class="sr-only" role="status" aria-live="polite"></div>

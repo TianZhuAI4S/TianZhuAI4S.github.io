@@ -1,0 +1,16 @@
+<div id="{{ include.id }}">
+  <h2>{{ include.heading }}</h2>
+  <ul class="timeline">
+    {% for entry in include.entries %}
+      <li class="timeline-item{% if entry.date contains 'present' %} active{% endif %}">
+        <div class="timeline-card">
+          <div class="timeline-heading">
+            <img src="{{ entry.logo | relative_url }}" alt="" loading="lazy"><strong>{{ entry.name }}</strong>
+          </div>
+          <div class="timeline-meta">{{ entry.position }}</div>
+          <time>{{ entry.date }}</time>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</div>
